@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<a href="/add">Add Student</a>
+
+<table>
+
+<tr>
+<th>Name</th>
+<th>Roll</th>
+<th>Branch</th>
+<th>Action</th>
+</tr>
+
+{% for s in data %}
+
+<tr>
+
+<td>{{ s.name }}</td>
+<td>{{ s.roll }}</td>
+<td>{{ s.branch }}</td>
+
+<td>
+
+<a href="/update/{{ s._id }}">Edit</a>
+
+<a href="/delete/{{ s._id }}">Delete</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
